@@ -1,11 +1,11 @@
-Onkyo Remote uses environment variables to configure the software. These are the environment variables that can be configured, and their default values:
+Onkyo Remote uses a yaml-based configuration file to configure the application. An example configuration file is available here: [Configuration file](https://github.com/colinmurphy1/onkyo-remote/blob/master/config.example.yaml)
 
-| Variable        | Required  | Description | Default Value  |
-| --------------- | --------- | ----------- | -------------- |
-| `RECEIVER_IP`   | Yes       | The IPv4 address of your Onkyo receiver. | `0.0.0.0` |
-| `HTTP_PORT`     | No        | The port the HTTP service runs on. | `8080` |
-| `ISCP_LOGGING`  | No        | Enables or disables logging of ISCP commands. | `true` |
-| `ENABLE_REMOTE` | No        | Enables or disables the web-based remote (not yet implemented) | `true` |
-| `GIN_MODE`      | No        | Enables or disables Gin logging. Set to `production` to disable logging. | (not set) |
+## Custom input declarations
 
-At the bare minimum, `RECEIVER_IP` must be set.
+Specific inputs, with the exception of NET, Bluetooth, AM, FM, Sirius, XM, etc. can be renamed from their original names. For example, if you would like to rename the input of the PHONO input, this configuration would suffice:
+
+    inputs:
+      - hex: 22
+        name: "Sony Turntable"
+
+You can see a list of inputs, and their associated hexadecimal codes by navigating to the `/api/source` endpoint.
