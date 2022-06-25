@@ -44,7 +44,7 @@ Example output:
 
 ## GET `/api/power/:status`
 
-Powers the receiver on or off using `status`.
+Powers the receiver on or off using `status`. Accepts `on` or `off` for input.
 
 ## GET `/api/volume/level/:volume`
 
